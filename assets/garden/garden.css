@@ -551,3 +551,24 @@ body > section:last-of-type a { color: rgba(246, 237, 219, 0.6); }
   .gt-gallery-grid img { transition: none; }
   .gt-gallery-grid .item-wrapper:hover img { transform: none; }
 }
+
+/* Gallery popup: the theme lays slides out in a row, which put the caption
+   beside the photo while it loaded. Stack them and give the photo a fixed frame. */
+.cid-tMlDYtQ5fF .modal .carousel-item.active,
+.cid-tMlDYtQ5fF .modal .carousel-item-next,
+.cid-tMlDYtQ5fF .modal .carousel-item-prev {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.cid-tMlDYtQ5fF .modal-body .carousel-item img {
+  width: 100%;
+  height: min(calc(100vh - 9rem), 620px, 78vw);
+  max-height: none;
+  object-fit: contain;
+  border-radius: 0 !important;
+}
+.cid-tMlDYtQ5fF .modal .gt-gallery-caption { align-self: center; width: 100%; max-width: 40rem; margin: 0.75rem auto 0; padding: 0 1rem; text-align: center !important; }
+
+/* Lunch slides: the theme also makes these flex rows; keep each slide full width */
+.gt-lunch .carousel-item > .row { flex: 1 1 100%; width: 100%; }
