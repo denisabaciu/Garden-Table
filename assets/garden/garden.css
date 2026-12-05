@@ -561,9 +561,11 @@ body > section:last-of-type a { color: rgba(246, 237, 219, 0.6); }
   align-items: center;
   justify-content: center;
 }
+/* !important because the theme's gallery script writes a width and height on
+   the open photo, sized to the whole screen, which pushed the caption out of view */
 .cid-tMlDYtQ5fF .modal-body .carousel-item img {
-  width: 100%;
-  height: min(calc(100vh - 9rem), 620px, 78vw);
+  width: 100% !important;
+  height: min(calc(100vh - 9rem), 620px, 78vw) !important;
   max-height: none;
   object-fit: contain;
   border-radius: 0 !important;
@@ -572,3 +574,9 @@ body > section:last-of-type a { color: rgba(246, 237, 219, 0.6); }
 
 /* Lunch slides: the theme also makes these flex rows; keep each slide full width */
 .gt-lunch .carousel-item > .row { flex: 1 1 100%; width: 100%; }
+/* The same script also moves each slide down to centre the photo at its full
+   size; centre our fixed frame plus caption instead */
+.cid-tMlDYtQ5fF .modal .carousel-item {
+  top: 0 !important;
+  padding-top: max(0px, calc((100vh - 1.75rem - min(calc(100vh - 9rem), 620px, 78vw) - 3rem) / 2));
+}
