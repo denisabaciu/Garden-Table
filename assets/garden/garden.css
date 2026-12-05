@@ -1,0 +1,343 @@
+/* ==========================================================================
+   Garden Table additions on top of the Mobirise theme.
+   Same palette, font (Inter Tight) and 2rem corners as the exported theme;
+   used only for parts the exported blocks don't have (menu tabs, allergen
+   tags, lunch of the day, counters, reviews, FAQ).
+   ========================================================================== */
+
+:root {
+  --gt-primary: #2b7a69;
+  --gt-primary-2: #38a089;
+  --gt-light: #edefeb;
+  --gt-soft: #f7f7f7;
+  --gt-text: #232323;
+  --gt-muted: #55595c;
+}
+
+html { scroll-padding-top: 6rem; }
+body { color: var(--gt-text); }
+img.is-missing { visibility: hidden; }
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--gt-primary-2);
+  outline-offset: 3px;
+}
+
+.gt-small { font-size: 1rem; line-height: 1.55; }
+
+/* Section heads in the added blocks, centred like the theme's own */
+.gt-lunch .mbr-section-head,
+.gt-reviews .mbr-section-head,
+.gt-faq .mbr-section-head,
+.cid-tLdYHD757A .mbr-section-head,
+.cid-tJS9pBcTSa .mbr-section-head {
+  max-width: 820px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.gt-lunch .mbr-section-title,
+.gt-reviews .mbr-section-title,
+.gt-faq .mbr-section-title { color: #000000; }
+
+/* ---------- Hero: what the kitchen is serving now ---------- */
+.gt-now {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 1.75rem;
+  padding: 0.55rem 1.15rem;
+  font-size: 1rem;
+  color: var(--gt-text);
+  background: #ffffff;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.35);
+}
+.gt-now:hover { color: var(--gt-primary); }
+.gt-now strong { color: var(--gt-primary); }
+.gt-now-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--gt-primary-2);
+  box-shadow: 0 0 0 4px rgba(56, 160, 137, 0.22);
+}
+.gt-now.is-closed .gt-now-dot { background: #b5b5b5; box-shadow: none; }
+
+/* ---------- Features: icon in a teal circle instead of a photo ---------- */
+.cid-tLek7gQhG7 .item-wrapper {
+  height: calc(100% - 1.5rem);
+  margin-bottom: 1.5rem;
+  padding: 2rem;
+  background: #ffffff;
+  border-radius: 2rem;
+}
+.cid-tLek7gQhG7 .img-wrapper { flex: none; width: 6rem; padding-right: 1.5rem; }
+.gt-feature-icon {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  font-size: 1.8rem;
+  color: #ffffff;
+  background: var(--gt-primary);
+  border-radius: 50%;
+}
+.cid-tLek7gQhG7 .card-text { margin-bottom: 0; }
+@media (max-width: 575px) {
+  .cid-tLek7gQhG7 .item-wrapper { flex-direction: column; padding: 1.75rem; }
+  .cid-tLek7gQhG7 .img-wrapper { padding: 0 0 1.25rem; }
+}
+
+/* ---------- Counters ---------- */
+.gt-counters { padding: 5rem 0; background: #ffffff; }
+.gt-counter { margin: 0 0 0.4rem; line-height: 1; color: var(--gt-primary); }
+.gt-counter-value { font-variant-numeric: tabular-nums; }
+.gt-counter-unit { font-size: 1.2rem; font-weight: 600; }
+.gt-counter-label { max-width: 19ch; margin: 0 auto; font-size: 1rem; line-height: 1.45; }
+
+/* ---------- Menu tabs (on the teal menu block) ---------- */
+.gt-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.6rem;
+  margin: 0 calc(var(--bs-gutter-x, 1.5rem) * -0.5) 2.5rem;
+  padding: 0.9rem calc(var(--bs-gutter-x, 1.5rem) * 0.5) 0.5rem;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+.gt-tabs::-webkit-scrollbar { display: none; }
+.gt-tabs .nav-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0.7rem 1.4rem;
+  white-space: nowrap;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 1.5rem;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.gt-tabs .nav-link small { margin-top: 0.15rem; font-size: 0.8rem; font-weight: 500; opacity: 0.9; }
+.gt-tabs .nav-link:hover { color: #ffffff; border-color: #ffffff; }
+.gt-tabs .nav-link.active { color: var(--gt-primary); background: #ffffff; border-color: #ffffff; }
+.gt-now-pill {
+  position: absolute;
+  top: -0.75rem;
+  right: -0.4rem;
+  padding: 0.05rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--gt-primary-2);
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+}
+@media (min-width: 992px) {
+  .gt-tabs { flex-wrap: wrap; justify-content: center; margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; overflow: visible; }
+}
+
+.gt-menu-group { margin: 0 0 1.25rem; color: #ffffff; }
+.row + .gt-menu-group { margin-top: 1.5rem; }
+
+/* ---------- Menu cards (theme's features4 cards) ---------- */
+.cid-tMlEXTHLbS .item { margin-bottom: 1.5rem; }
+.cid-tMlEXTHLbS .item-img img { height: 240px; }
+.cid-tMlEXTHLbS .item-content { margin-top: 1.25rem; padding: 0 1.75rem 1.75rem; }
+.gt-dish-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+.gt-dish-head .item-title { margin: 0; }
+.gt-price { flex: none; font-weight: 700; color: var(--gt-primary); white-space: nowrap; }
+.cid-tMlEXTHLbS .mbr-text.gt-small { margin-bottom: 1rem; color: var(--gt-muted); }
+.gt-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: auto 0 0; padding: 0; list-style: none; }
+.gt-tags li {
+  padding: 0.15rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gt-primary);
+  background: var(--gt-light);
+  border-radius: 999px;
+}
+
+.gt-price-list { margin: 0; padding: 0; list-style: none; font-size: 1rem; }
+.gt-price-list li { display: flex; align-items: baseline; gap: 0.5rem; padding: 0.45rem 0; }
+.gt-price-list li span:first-child { order: 0; }
+.gt-price-list li::after {
+  content: "";
+  order: 1;
+  flex: 1 1 1rem;
+  min-width: 1rem;
+  border-bottom: 2px dotted #c3c8c0;
+  transform: translateY(-0.3rem);
+}
+.gt-price-list li span:last-child { order: 2; font-weight: 700; color: var(--gt-primary); white-space: nowrap; }
+.gt-price-list small { display: block; font-size: 0.85rem; color: var(--gt-muted); }
+.gt-price-list a { color: var(--gt-primary); }
+.gt-note { margin: 0.75rem 0 0; font-size: 0.9rem; color: var(--gt-muted); }
+
+.gt-more { margin-top: 1rem; padding: 1.75rem 2rem; background: #ffffff; border-radius: 2rem; }
+.gt-more h4 { margin-bottom: 0.5rem; }
+.gt-more-note { margin: 1rem 0 0; text-align: center; color: #ffffff; }
+
+/* ---------- Lunch of the day ---------- */
+.gt-lunch { padding: 6rem 0; background: #ffffff; }
+.gt-carousel-card { padding: 1rem; background: var(--gt-light); border-radius: 2rem; }
+.gt-day-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.25rem 0.25rem 1rem;
+}
+/* Bootstrap's carousel indicators, restyled as weekday buttons */
+.gt-days.carousel-indicators {
+  position: static;
+  z-index: auto;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+}
+.gt-days.carousel-indicators [data-bs-target] {
+  box-sizing: border-box;
+  flex: none;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0.45rem 0.75rem;
+  text-indent: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gt-primary);
+  background-color: transparent;
+  background-clip: border-box;
+  border: 2px solid var(--gt-primary);
+  border-radius: 1rem;
+  opacity: 1;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.gt-days.carousel-indicators .active { color: #ffffff; background-color: var(--gt-primary); }
+.gt-days .is-today::after {
+  content: "";
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-left: 0.35rem;
+  vertical-align: 0.12rem;
+  border-radius: 50%;
+  background: var(--gt-primary-2);
+}
+.gt-days .active.is-today::after { background: #ffffff; }
+.gt-arrows { display: none; gap: 0.5rem; }
+.gt-arrow {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--gt-primary);
+  background: #ffffff;
+  border: 2px solid var(--gt-primary);
+  border-radius: 50%;
+}
+.gt-arrow:hover { color: #ffffff; background: var(--gt-primary); }
+@media (min-width: 576px) {
+  .gt-arrows { display: flex; }
+  .gt-days.carousel-indicators [data-bs-target] { padding: 0.5rem 1.1rem; }
+}
+
+.gt-slide-photo { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.gt-slide-text { padding: 1.5rem 0.75rem 0.75rem; }
+.gt-slide-text .mbr-section-title { margin-bottom: 1rem; color: #000000; }
+.gt-lunch-list dt { font-size: 0.85rem; font-weight: 700; color: var(--gt-primary); }
+.gt-lunch-list dd { margin-bottom: 0.85rem; font-size: 1.3rem; font-weight: 600; line-height: 1.3; color: #000000; }
+.gt-slide-tags { margin-bottom: 1rem; font-size: 0.95rem; color: var(--gt-muted); }
+.gt-slide-price {
+  display: inline-block;
+  margin: 0;
+  padding: 0.25rem 1.2rem;
+  color: #ffffff;
+  background: var(--gt-primary);
+  border-radius: 999px;
+}
+.gt-lunch-note { margin: 1.5rem auto 0; font-size: 1.05rem; font-weight: 600; }
+@media (min-width: 768px) {
+  .gt-carousel-card { padding: 1.25rem; }
+  .gt-slide-text { padding: 1rem 2rem 1rem 1.5rem; }
+}
+
+/* ---------- Gallery popup caption ---------- */
+.gt-gallery-caption { margin: 0.75rem 0 0; font-size: 1rem; text-align: center; color: #ffffff; }
+
+/* ---------- Reviews ---------- */
+.gt-reviews { padding: 6rem 0; background: #ffffff; }
+.gt-reviews .item { margin-bottom: 1.5rem; }
+.gt-reviews .item-wrapper { height: 100%; padding: 2.25rem 2rem; background: var(--gt-light); border-radius: 2rem; }
+.gt-quote-icon { display: block; margin-bottom: 1rem; font-size: 2rem; color: var(--gt-primary); }
+.gt-reviews .mbr-text { margin: 0; color: #000000; }
+.gt-review-name { margin: 1.25rem 0 0; font-size: 1rem; color: var(--gt-muted); }
+.gt-review-name strong { color: #000000; }
+
+/* ---------- Booking form and visit ---------- */
+.cid-tJS9pBcTSa { background-color: var(--gt-soft); }
+.cid-tLdYHD757A { background: #ffffff; }
+.cid-tLdYHD757A .card-wrapper { background: var(--gt-light); }
+.gt-visit-list li { margin-bottom: 1rem; font-size: 1.05rem; line-height: 1.5; }
+.gt-visit-list li strong { font-size: 1.1rem; }
+
+/* ---------- FAQ accordion ---------- */
+.gt-faq { padding: 6rem 0; background: var(--gt-soft); }
+.gt-faq .accordion-item {
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  background: #ffffff;
+  border: 0;
+  border-radius: 1.5rem !important;
+}
+.gt-faq .accordion-button {
+  padding: 1.25rem 1.5rem;
+  font-size: 1.2rem;
+  color: #000000;
+  background: #ffffff;
+  border-radius: 1.5rem !important;
+  box-shadow: none;
+}
+.gt-faq .accordion-button:not(.collapsed) { color: var(--gt-primary); background: #ffffff; box-shadow: none; }
+.gt-faq .accordion-button:focus { box-shadow: 0 0 0 3px rgba(43, 122, 105, 0.35); }
+.gt-faq .accordion-button::after,
+.gt-faq .accordion-button:not(.collapsed)::after {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%232b7a69' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='m3 6 5 5 5-5'/%3e%3c/svg%3e");
+}
+.gt-faq .accordion-body { padding: 0 1.5rem 1.5rem; font-size: 1.05rem; line-height: 1.6; color: var(--gt-text); }
+
+/* ---------- Footer ---------- */
+.cid-tJS9NNcTLZ .copyright a { color: #ffffff; text-decoration: underline; }
+.gt-footer-small { margin-top: 0.75rem; font-size: 0.9rem !important; line-height: 1.5; opacity: 0.88; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .gt-tabs .nav-link, .gt-days.carousel-indicators [data-bs-target] { transition: none; }
+}
+
+/* Logo size (was an inline style in the export) */
+.cid-tJS6tZXiPa .navbar-logo img.gt-logo { width: auto; height: 3rem; }
+.cid-tJS6tZXiPa .hamburger { display: block; }
+
+/* The exported footer row is 4px wider than phone screens; keep it inside */
+.cid-tJS9NNcTLZ .container > .row { margin-left: 0; margin-right: 0; }
+.gt-slide-text { text-align: left; }
+.gt-map { border: 0; }
